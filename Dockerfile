@@ -10,12 +10,15 @@ RUN apt-get update \
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 ENV CI_WRITABLE_PATH=/tmp/rafozone/writable
+ENV COMPOSER_ALLOW_SUPERUSER=1
+ENV COMPOSER_MEMORY_LIMIT=-1
 
 WORKDIR /var/www/html
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+COPY app/ ./app/
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-progress -vvv
 
 COPY . .
 
