@@ -1,3 +1,14 @@
+FROM composer:2 AS dependencies
+
+WORKDIR /app
+
+ENV COMPOSER_ALLOW_SUPERUSER=1
+ENV COMPOSER_MEMORY_LIMIT=-1
+
+COPY composer.json composer.lock ./
+COPY app/ ./app/
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-progress -vvv
+
 FROM php:8.2-apache
 
 RUN apt-get update \
@@ -10,16 +21,10 @@ RUN apt-get update \
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 ENV CI_WRITABLE_PATH=/tmp/rafozone/writable
-ENV COMPOSER_ALLOW_SUPERUSER=1
-ENV COMPOSER_MEMORY_LIMIT=-1
 
 WORKDIR /var/www/html
 
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
-COPY composer.json composer.lock ./
-COPY app/ ./app/
-RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-progress -vvv
-
+COPY --from=dependencies /app/vendor/ ./vendor/
 COPY . .
 
 EXPOSE 80
