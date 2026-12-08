@@ -1,6 +1,26 @@
 <?= $this->extend('layout/template'); ?>
 
 <?= $this->section('content'); ?>
+<?php
+$durationLabel = trim((string) $durasi);
+if (preg_match('/^\d+$/', $durationLabel) === 1) {
+    $durationLabel .= ' Jam';
+}
+
+$startTime = strtotime((string) $waktu_mulai);
+$startTimeLabel = $startTime === false ? (string) $waktu_mulai : date('H:i', $startTime) . ' WIB';
+$invoiceMessage = implode("\n", [
+    'Invoice RafOzone: ' . (string) $invoice_no,
+    'Jenis PS & Room: ' . (string) $jenis_ps,
+    'Waktu Mulai: ' . $startTimeLabel,
+    'Durasi: ' . $durationLabel,
+    'Menu Tambahan: ' . (! empty($nama_makanan) ? (string) $nama_makanan : 'Tidak Ada'),
+    'Total Bayar: Rp ' . number_format((float) $total, 0, ',', '.'),
+]);
+$shareSubject = 'Invoice RafOzone ' . (string) $invoice_no;
+$whatsAppUrl = 'https://wa.me/?text=' . rawurlencode($invoiceMessage);
+$emailUrl = 'mailto:?subject=' . rawurlencode($shareSubject) . '&body=' . rawurlencode($invoiceMessage);
+?>
 <div class="invoice-page" style="padding-top: 120px; padding-bottom: 60px; min-height: 100vh;">
     <div class="container">
         <div class="row justify-content-center">
@@ -18,7 +38,7 @@
                         <div class="row mb-4">
                             <div class="col-6">
                                 <small class="text-muted d-block text-uppercase">Nomor Invoice</small>
-                                <span class="font-weight-bold"><?= $invoice_no; ?></span>
+                                <span class="font-weight-bold"><?= esc($invoice_no); ?></span>
                             </div>
                             <div class="col-6 text-right">
                                 <small class="text-muted d-block text-uppercase">Tanggal</small>
@@ -31,20 +51,20 @@
                             <table class="table table-borderless table-sm">
                                 <tr>
                                     <td class="text-muted">Jenis PS & Room</td>
-                                    <td class="text-right font-weight-bold"><?= $jenis_ps; ?></td>
+                                    <td class="text-right font-weight-bold"><?= esc($jenis_ps); ?></td>
                                 </tr>
                                 <tr>
                                     <td class="text-muted">Waktu Mulai</td>
-                                    <td class="text-right font-weight-bold"><?= date('H:i', strtotime($waktu_mulai)); ?> WIB</td>
+                                    <td class="text-right font-weight-bold"><?= esc($startTimeLabel); ?></td>
                                 </tr>
                                 <tr>
                                     <td class="text-muted">Durasi Bermain</td>
-                                    <td class="text-right font-weight-bold"><?= $durasi; ?> Jam</td>
+                                    <td class="text-right font-weight-bold"><?= esc($durationLabel); ?></td>
                                 </tr>
                                 <tr>
                                     <td class="text-muted">Menu Tambahan</td>
                                     <td class="text-right font-weight-bold text-success">
-<?= !empty($nama_makanan) ? $nama_makanan : 'Tidak Ada'; ?>
+<?= esc(! empty($nama_makanan) ? $nama_makanan : 'Tidak Ada'); ?>
                                     </td>
                                 </tr>
                             </table>
@@ -64,6 +84,12 @@
                         </div>
 
                         <div class="no-print">
+                            <a href="<?= esc($whatsAppUrl, 'attr'); ?>" class="btn btn-success btn-block py-2 mb-2" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-whatsapp mr-1"></i> Bagikan ke WhatsApp
+                            </a>
+                            <a href="<?= esc($emailUrl, 'attr'); ?>" class="btn btn-outline-secondary btn-block py-2 mb-2">
+                                <i class="fas fa-envelope mr-1"></i> Bagikan lewat Email
+                            </a>
                             <a href="/" class="btn btn-outline-primary btn-block py-2">
                                 <i class="fas fa-home mr-1"></i> Beranda
                             </a>

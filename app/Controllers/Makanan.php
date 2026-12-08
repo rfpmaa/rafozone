@@ -22,7 +22,7 @@ class Makanan extends BaseController
                 'nama_menu' => 'Nasi Goreng Spesial',
                 'harga'     => 15000,
                 'stok'      => 20,
-                'gambar_url' => 'https://d1vbn70lmn1nqe.cloudfront.net/prod/wp-content/uploads/2023/07/13073811/Praktis-dengan-Bahan-Sederhana-Ini-Resep-Nasi-Goreng-Special-1.jpg'
+                'gambar_url' => '/images/nasi.jpg'
             ],
             [
                 'nama_menu' => 'Kentang Goreng',

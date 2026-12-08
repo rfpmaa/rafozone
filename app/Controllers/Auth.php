@@ -24,7 +24,17 @@ class Auth extends BaseController
         $user = $model->where('email', $email)->first();
 
         if ($user) {
-            if ($password == $user['password']) {
+            $storedPassword = (string) $user['password'];
+            $passwordValid  = password_verify($password, $storedPassword);
+
+            if (! $passwordValid && hash_equals($storedPassword, (string) $password)) {
+                $passwordValid = true;
+                $model->update($user['id_user'], [
+                    'password' => password_hash($password, PASSWORD_DEFAULT),
+                ]);
+            }
+
+            if ($passwordValid) {
 
                 $session->set([
                     'id_user'   => $user['id_user'],
@@ -59,7 +69,7 @@ class Auth extends BaseController
         $data = [
             'nama'     => $this->request->getVar('nama'),
             'email'    => $this->request->getVar('email'),
-            'password' => $this->request->getVar('password'),
+            'password' => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
             'role'     => 'customer'
         ];
 

@@ -194,6 +194,24 @@ class Database extends Config
     {
         parent::__construct();
 
+        if (ENVIRONMENT !== 'testing') {
+            $environmentVariables = [
+                'hostname' => 'DB_HOST',
+                'username' => 'DB_USER',
+                'password' => 'DB_PASSWORD',
+                'database' => 'DB_NAME',
+                'port'     => 'DB_PORT',
+            ];
+
+            foreach ($environmentVariables as $setting => $name) {
+                $value = getenv($name);
+
+                if ($value !== false) {
+                    $this->default[$setting] = $setting === 'port' ? (int) $value : $value;
+                }
+            }
+        }
+
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that
         // we don't overwrite live data on accident.

@@ -79,11 +79,11 @@
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="card card-menu h-100 shadow">
                         <div class="img-container">
-                            <img src="<?= $m['gambar_url']; ?>" class="menu-img" alt="<?= $m['nama_menu']; ?>">
+                            <img src="<?= esc($m['gambar_url'], 'attr'); ?>" class="menu-img" alt="<?= esc($m['nama_menu'], 'attr'); ?>">
                         </div>
                         
                         <div class="card-body p-4 d-flex flex-column">
-                                <h5 class="font-weight-bold text-white mb-1"><?= $m['nama_menu']; ?></h5>
+                                <h5 class="font-weight-bold text-white mb-1"><?= esc($m['nama_menu']); ?></h5>
                             <div class="mt-auto pt-3 border-top border-secondary">
                                 <h4 class="text-gradient font-weight-bold mb-0">Rp <?= number_format($m['harga'], 0, ',', '.'); ?></h4>
                             </div>

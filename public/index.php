@@ -53,6 +53,15 @@ require FCPATH . '../app/Config/Paths.php';
 
 $paths = new Paths();
 
+$writablePath = getenv('CI_WRITABLE_PATH');
+if ($writablePath !== false && $writablePath !== '') {
+    $paths->writableDirectory = rtrim($writablePath, '\\/') . DIRECTORY_SEPARATOR;
+
+    if (! is_dir($paths->writableDirectory) && ! mkdir($paths->writableDirectory, 0775, true) && ! is_dir($paths->writableDirectory)) {
+        throw new RuntimeException('Unable to create the configured writable directory.');
+    }
+}
+
 // LOAD THE FRAMEWORK BOOTSTRAP FILE
 require $paths->systemDirectory . '/Boot.php';
 

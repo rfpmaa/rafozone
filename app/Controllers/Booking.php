@@ -82,14 +82,13 @@ public function simpan_promo()
 
     // 4. Susun data database (Sesuaikan dengan field tabel pesananmu)
     $dataDatabase = [
-        'invoice_no'    => $invoice_no,
-        'id_layanan'    => $id_layanan,
-        'jenis_ps'      => $jenis_ps,
-        'durasi'        => $durasi,
-        'waktu_mulai'   => $waktu_mulai,
-        'nama_makanan'  => $nama_makanan,
-        'total'         => $total_akhir,
-        'status'        => 'pending'
+        'invoice'  => $invoice_no,
+        'customer' => session()->get('nama') ?? 'Guest',
+        'layanan'  => $jenis_ps,
+        'tanggal'  => date('Y-m-d', strtotime($waktu_mulai)),
+        'durasi'   => $durasi,
+        'total'    => $total_akhir,
+        'status'   => 'Pending',
     ];
 
     $pesananModel->insert($dataDatabase);
