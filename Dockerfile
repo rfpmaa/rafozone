@@ -7,7 +7,7 @@ ENV COMPOSER_MEMORY_LIMIT=-1
 
 COPY composer.json composer.lock ./
 COPY app/ ./app/
-RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-progress -vvv
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-progress --ignore-platform-req=ext-intl -vvv
 
 FROM php:8.2-apache
 
