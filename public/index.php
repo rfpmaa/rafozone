@@ -60,6 +60,18 @@ if ($writablePath !== false && $writablePath !== '') {
     if (! is_dir($paths->writableDirectory) && ! mkdir($paths->writableDirectory, 0775, true) && ! is_dir($paths->writableDirectory)) {
         throw new RuntimeException('Unable to create the configured writable directory.');
     }
+
+    foreach (['cache', 'debugbar', 'logs', 'session', 'uploads'] as $directoryName) {
+        $directory = rtrim($paths->writableDirectory, '\\/') . DIRECTORY_SEPARATOR . $directoryName;
+
+        if (! is_dir($directory) && ! mkdir($directory, 0775, true) && ! is_dir($directory)) {
+            throw new RuntimeException(sprintf('Unable to create writable directory "%s".', $directory));
+        }
+
+        if (! is_writable($directory)) {
+            throw new RuntimeException(sprintf('Writable directory "%s" is not writable.', $directory));
+        }
+    }
 }
 
 // LOAD THE FRAMEWORK BOOTSTRAP FILE
